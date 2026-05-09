@@ -23,7 +23,7 @@
 3. 找到最小复现路径，优先修根因而不是修表象
 4. 做最小正确修改，避免顺手大改
 5. 更新相关文档或功能说明
-6. 执行 `pnpm typecheck`
+6. 执行 `bun typecheck`
 7. 对照 `.ai/checklists/definition-of-done.md` 完成验收
 
 ## 关键提醒

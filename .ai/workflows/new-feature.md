@@ -22,12 +22,12 @@
 1. 先阅读 `CLAUDE.md`、`.ai/architecture.md`、`.ai/rules/README.md`
 2. 明确功能属于【前台 User 端】还是【后台 Admin 端】
 3. 明确是否涉及数据库 Schema 变更
-4. 若涉及数据库，先修改 `packages/db` 并执行 `pnpm --filter @repo/db db:generate`
+4. 若涉及数据库，先修改 `packages/db` 并执行 `bun --filter @repo/db db:generate`
 5. 在 `packages/api` 中按业务领域补齐 schema、service、router
 6. 对外部调用、复杂查询和关键链路补齐可观测性埋点
 7. 在对应前端应用中完成页面或交互接入
 8. 更新 `docs/features/` 下的中文交付文档
-9. 执行 `pnpm typecheck`
+9. 执行 `bun typecheck`
 10. 对照 `.ai/checklists/definition-of-done.md` 完成自检
 
 ## 场景 A：开发后台管理功能

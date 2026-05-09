@@ -27,4 +27,4 @@
 1. 目录落位正确
 2. 类型校验完整
 3. 文档同步更新
-4. 能通过 `pnpm typecheck`
+4. 能通过 `bun typecheck`

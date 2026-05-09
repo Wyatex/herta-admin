@@ -35,7 +35,7 @@
 内建极具远见的 `@repo/observability` 模块。默认集成 **OpenTelemetry 链路追踪** 与 **Pino 结构化日志**。为后续无痛拆分微服务、接入阿里云 SLS/全链路监控打下完美的基建。
 
 ### DDD 领域驱动编排 (Monorepo Architecture)
-基于 **Turborepo + pnpm** 构建的 Monorepo。前后端分离但不分家。按业务领域（如订单、用户）组织代码，而不是技术栈。一次修改，全栈贯通。
+基于 **Turborepo + bun** 构建的 Monorepo。前后端分离但不分家。按业务领域（如订单、用户）组织代码，而不是技术栈。一次修改，全栈贯通。
 
 ---
 
@@ -47,7 +47,7 @@
 | **后端网关层** | **Hono**                                  | Edge-ready 的极速轻量框架。优雅地聚合 tRPC 路由，提供中间件与可观测性拦截。             |
 | **核心业务层** | **tRPC**                                  | 架构的灵魂。抹平前后端通信壁垒，让调用后端接口像调用本地函数一样拥有完美代码提示。      |
 | **数据持久层** | **Drizzle ORM + PostgreSQL**              | 轻量、无 C++ 引擎负担、完全 TypeScript 原生的 SQL-like 构造器，极利于 AI 生成复杂查询。 |
-| **工程化基石** | **Turborepo + pnpm**                      | 极速的 Monorepo 构建工具，完美的依赖隔离与任务缓存。                                    |
+| **工程化基石** | **Turborepo + bun**                      | 极速的 Monorepo 构建工具，完美的依赖隔离与任务缓存。                                    |
 
 ---
 
@@ -82,7 +82,7 @@ claude
 2. 根据任务类型选择规则与工作流，而不是盲写代码
 3. 在需要时修改 `packages/db`、`packages/api` 和前端应用
 4. 按规则补齐可观测性与文档
-5. 执行 `pnpm typecheck` 进行自检
+5. 执行 `bun typecheck` 进行自检
 6. 根据完成定义判断任务是否真正交付完成
 
 ---
@@ -91,7 +91,7 @@ claude
 
 ### 环境要求
 - Node.js >= 20
-- pnpm >= 8.x
+- bun >= 1.x
 - PostgreSQL (本地或远程)
 
 ### 初始化项目
@@ -102,17 +102,17 @@ git clone https://github.com/your-org/herta-admin.git
 cd herta-admin
 
 # 2. 安装全局依赖 (Turborepo)
-pnpm install
+bun install
 
 # 3. 配置环境变量
 cp packages/db/.env.example packages/db/.env
 # 修改 .env 中的 DATABASE_URL
 
 # 4. 同步数据库 Schema
-pnpm --filter @repo/db db:push
+bun --filter @repo/db db:push
 
 # 5. 一键启动 (同时启动 Vue 前端和 Hono 后端)
-pnpm dev
+bun dev
 ```
 
 ---
