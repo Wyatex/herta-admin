@@ -1,8 +1,8 @@
 <div align="center">
 
-# ✦ Herta Admin ✦
+# Herta Admin
 
-**下一代 · 极致 AI 友好的前后端全栈开发模板**
+**下一代极端 AI 友好的前后端全栈开发模板**
 
 [![Vue 3](https://img.shields.io/badge/Vue.js-3.x-4FC08D?style=flat-square&logo=vuedotjs)](https://vuejs.org/)
 [![Hono](https://img.shields.io/badge/Hono-Fire-E36002?style=flat-square&logo=hono)](https://hono.dev/)
@@ -11,30 +11,30 @@
 [![Turborepo](https://img.shields.io/badge/Turborepo-Monorepo-EF4444?style=flat-square&logo=turborepo)](https://turbo.build/)
 [![AI Ready](https://img.shields.io/badge/Claude%20Code-Ready-D97757?style=flat-square&logo=anthropic)](https://www.anthropic.com/)
 
-[快速开始](#-快速开始) • [架构解析](#-核心架构解析) • [AI 开发指南](#-ai-自动开发工作流) • [文档说明](#)
+[快速开始](#-快速开始) • [AI 入口](#ai-入口) • [AI 开发指南](#ai-自动开发工作流) • [工程目录](#工程目录指南)
 
 <br/>
 
-> **Herta Admin** 不是一个简单的样板代码，而是一个**“为 AI Agent 深度定制”**的数字工程底座。
-> 它完美适配 **Claude Code** 与 **Cursor**，彻底消除 AI 开发中的幻觉、上下文丢失和面条代码。
-> 打开终端，输入一句话，看着 AI 自主完成建表、写接口、通联调、写文档的全过程。
+> **Herta Admin** 不是一个简单的样板代码，而是一个为 AI Agent 深度定制的数字工程底座。
+> 它的目标不是让 AI 勉强能写代码，而是让 AI 在打开仓库后，能够直接读取规则、理解边界、按 SOP 执行并完成交付。
+> 为了做到这一点，仓库内不应存在关键开发约定的黑盒信息。
 
 </div>
 
 ---
 
-## ✨ 核心特性
+## 核心特性
 
-### 🤖 极端 AI 友好 (Autonomous AI-Ready)
-内置 `.ai` 知识库与 `CLAUDE.md` 强制规则。从目录结构到代码规范，一切皆为降低 AI 上下文理解成本而设计。强制 AI 执行 **“需求分析 -> 编码 -> `pnpm typecheck` 自测 -> 强制生成文档”** 的标准化闭环工作流。
+### 极端 AI 友好 (Autonomous AI-Ready)
+内置 `CLAUDE.md`、`.ai/` 说明体系。通过入口索引、原子规则、任务工作流、skills 合同和完成定义，尽可能把开发上下文显式化，降低 AI 幻觉和遗漏风险。
 
-### 🛡️ 坚如磐石的全链路类型安全 (E2E Type Safety)
+### 全链路类型安全 (E2E Type Safety)
 彻底抛弃传统的 API 文档与 Swagger。基于 **tRPC + Drizzle ORM**，从数据库 Schema 定义，到后端接口，再到 Vue3 组合式 API 的数据请求，实现 **100% 强类型推导**。只要 AI 写错一个字段，TypeScript 立即报错阻断。
 
-### 🔭 企业级前瞻性与可观测性 (Enterprise Observability)
+### 企业级可观测性 (Enterprise Observability)
 内建极具远见的 `@repo/observability` 模块。默认集成 **OpenTelemetry 链路追踪** 与 **Pino 结构化日志**。为后续无痛拆分微服务、接入阿里云 SLS/全链路监控打下完美的基建。
 
-### 📦 DDD 领域驱动编排 (Monorepo Architecture)
+### DDD 领域驱动编排 (Monorepo Architecture)
 基于 **Turborepo + pnpm** 构建的 Monorepo。前后端分离但不分家。按业务领域（如订单、用户）组织代码，而不是技术栈。一次修改，全栈贯通。
 
 ---
@@ -51,7 +51,19 @@
 
 ---
 
-## 🪄 AI 自动开发工作流
+## AI 入口
+
+如果你希望任意 AI 打开仓库后立刻进入可开发状态，请从以下文件开始：
+
+1. `CLAUDE.md`
+2. `.ai/README.md`
+3. `.ai/architecture.md`
+4. `.ai/rules/README.md`
+5. `.ai/workflows/`
+6. `.ai/skills/README.md`
+7. `.ai/checklists/definition-of-done.md`
+
+## AI 自动开发工作流
 
 如果你正在使用 **Claude Code**，请体验真正的“自动驾驶”编程：
 
@@ -66,16 +78,16 @@ claude
 ```
 
 **接下来，你将看到 AI：**
-1. 📖 读取 `CLAUDE.md` 与 SOP 规范
-2. 🗄️ 修改 `packages/db`，生成数据库表，并自动运行 `db:generate`
-3. ⚙️ 编写 `packages/api`，注册带 `zod` 校验的 tRPC 路由，并植入 OTel 链路追踪埋点
-4. 🖥️ 编写 `apps/web` 下的 Vue 页面逻辑
-5. 🔍 终端执行 `pnpm typecheck` 跑查全量代码，发现错误自动修复
-6. 📝 自动生成规范的 `docs/features/product-management.md` 交付文档
+1. 读取 `CLAUDE.md`、`.ai/README.md` 与相关 workflow
+2. 根据任务类型选择规则与工作流，而不是盲写代码
+3. 在需要时修改 `packages/db`、`packages/api` 和前端应用
+4. 按规则补齐可观测性与文档
+5. 执行 `pnpm typecheck` 进行自检
+6. 根据完成定义判断任务是否真正交付完成
 
 ---
 
-## 🚀 快速开始
+## 快速开始
 
 ### 环境要求
 - Node.js >= 20
@@ -105,18 +117,21 @@ pnpm dev
 
 ---
 
-## 📂 工程目录指南
+## 工程目录指南
 
 对 AI 和人类同样友好的清晰边界划分：
 
 ```text
 herta-admin/
-├── CLAUDE.md                 # 🤖 [核心] Claude Code 终端级全局系统指令与底线规则
-├── .ai/                      # 🧠 [大脑] AI 的业务知识库、SOP 工作流规范
-│   ├── skills/               # 存放 AI 需要学习的特定代码片段/最佳实践
-│   ├── workflows/            # 存放标准的开发 SOP（如：新建 API 的步骤）
-│   ├── context/              # 业务领域名词解释、架构决策记录 (ADR)
-│   └── architecture.md       # 架构说明与领域驱动设计(DDD)规范
+├── CLAUDE.md                 # AI 启动时最先读取的顶层项目规则
+├── .ai/                      # 面向 AI 的规则、工作流、skills、检查清单与上下文
+│   ├── README.md             # AI 文档入口
+│   ├── rules/                # 原子化规则目录
+│   ├── workflows/            # 任务级 SOP
+│   ├── skills/               # 可复用能力合同
+│   ├── checklists/           # 交付前自检清单
+│   ├── MEMORY.md             # 用户指令和项目知识记忆
+│   └── architecture.md       # 架构说明与领域驱动设计规范
 ├── apps/
 │   ├── api-gateway/          # 🌐 Hono 主力后端服务 (入口与中间件聚合)
 │   ├── user-web/             # 💻 Vue 3 普通用户端 (面向C端客户)
@@ -127,9 +142,24 @@ herta-admin/
 │   ├── observability/        # 🔭 全链路追踪 (OTel) 与企业级日志标准化模块
 │   ├── utils/                 # 通用工具函数
 │   └── ui/                   # Vue 3 基础组件库 (可选：拆分admin-ui和user-ui)
-└── docs/                     # 📄 AI 强制生成的业务契约与架构沉淀文档
-    └── features/             # 🔴 AI 开发完功能后强制写入的文档目录
+└── docs/                     # 面向交付的人类可读文档
+    ├── design/               # 设计草稿和主题说明
+    └── features/             # 功能交付文档目录
 ```
+
+---
+
+## 模板成熟度标准
+
+如果一个模板想做到“AI 打开即可开发”，至少应具备以下内容：
+
+1. 明确入口文件
+2. 原子化规则目录
+3. 任务级 workflow
+4. skills 合同说明
+5. Definition of Done
+6. 项目记忆文件
+7. 审计与缺口文档
 
 ---
 
@@ -139,5 +169,5 @@ herta-admin/
 
 <div align="center">
   <br/>
-  <i>Built with ❤️ by AI & Human Co-Intelligence.</i>
+  <i>Built by AI and human co-intelligence.</i>
 </div>

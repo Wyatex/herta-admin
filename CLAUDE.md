@@ -17,9 +17,18 @@
 
 # 🔴 强制开发工作流 (SOP)
 当你被要求开发新功能或修改现有功能时，你必须严格遵循以下步骤，不允许跳过：
-1. **分析阶段**：阅读 `.ai/workflows/new-feature.md` 获取开发步骤。使用 `grep` 或 `cat` 查看现有的代码结构。
+1. **分析阶段**：优先阅读 `CLAUDE.md`、`.ai/README.md`、`.ai/architecture.md` 和对应 workflow。使用搜索工具查看现有代码结构与文档入口。
 2. **数据层**：优先修改 `packages/db` 中的 schema，并执行 `db:generate` 命令。
 3. **逻辑层**：编写 `packages/api` 中的 tRPC Router，必须包含 Zod 校验。
 4. **表现层**：编写 `apps/web` 中的 Vue3 组件，使用 `@trpc/client` 进行联调。
 5. **验证阶段 (关键)**：在终端运行 `pnpm typecheck`。如果报错，你必须自己修复类型错误直到通过。
 6. **交付阶段 (强制)**：你必须在 `docs/features/` 目录下创建或更新对应的中文 Markdown 文档，说明功能逻辑、数据库改动和 API 契约，才算完成任务。
+
+# AI 文档体系入口
+为了让 AI 打开项目即可开发，必须优先利用以下文档建立上下文：
+
+1. `.ai/README.md`：AI 文档总入口
+2. `.ai/rules/README.md`：规则索引
+3. `.ai/workflows/`：任务级 SOP
+4. `.ai/skills/README.md`：skills 合同说明
+5. `.ai/checklists/definition-of-done.md`：完成定义
