@@ -7,11 +7,11 @@
 
 本系统采用基于 Turborepo + bun 的 Monorepo 架构。各包（Packages）和应用（Apps）之间存在严格的依赖方向，**严禁反向依赖或跨级绕过**。
 
-* **表现层 (Apps Layer):** 包含 `apps/admin-web` 与 `apps/user-web`。借助 Vite 的极速构建生态，这里仅负责纯粹的 Vue 3 声明式 UI 和状态呈现。**严禁在表现层直接书写 SQL 或访问数据库。** 表现层只能通过 `@trpc/client` 消费 `@repo/api` 提供的接口。
-* **网关层 (Gateway):** `apps/api-gateway` 基于 Hono 构建，负责边缘拦截、请求分发、跨域处理 (CORS) 以及中间件聚合，它是 tRPC 路由的宿主 (Host)。
-* **核心业务层 (API Layer):** `packages/api` 是系统的灵魂。包含所有的 tRPC Routers、输入输出 Zod 校验、以及核心业务 Service。
-* **数据持久层 (Data Layer):** `packages/db` 封装了 Drizzle ORM 和 PostgreSQL 的交互。对外只暴露强类型的 DB 实例和 Schema 定义。
-* **基础设施层 (Infra):** `packages/observability` 提供 OpenTelemetry 链路追踪与 Pino 日志；`packages/utils` 提供纯函数工具。
+- **表现层 (Apps Layer):** 包含 `apps/admin-web` 与 `apps/user-web`。借助 Vite 的极速构建生态，这里仅负责纯粹的 Vue 3 声明式 UI 和状态呈现。**严禁在表现层直接书写 SQL 或访问数据库。** 表现层只能通过 `@trpc/client` 消费 `@repo/api` 提供的接口。
+- **网关层 (Gateway):** `apps/api-gateway` 基于 Hono 构建，负责边缘拦截、请求分发、跨域处理 (CORS) 以及中间件聚合，它是 tRPC 路由的宿主 (Host)。
+- **核心业务层 (API Layer):** `packages/api` 是系统的灵魂。包含所有的 tRPC Routers、输入输出 Zod 校验、以及核心业务 Service。
+- **数据持久层 (Data Layer):** `packages/db` 封装了 Drizzle ORM 和 PostgreSQL 的交互。对外只暴露强类型的 DB 实例和 Schema 定义。
+- **基础设施层 (Infra):** `packages/observability` 提供 OpenTelemetry 链路追踪与 Pino 日志；`packages/utils` 提供纯函数工具。
 
 ---
 
@@ -41,20 +41,20 @@ packages/api/src/domains/product/
 
 ### Step 1: 数据层 (packages/db)
 
-* **表定义：** 在 `schema.ts` 中使用 Drizzle ORM 定义 PostgreSQL 表结构。必须包含详尽的**中文注释**。
-* **迁移：** 变更后，你必须提示或自行执行 `bun --filter @repo/db db:generate`。
+- **表定义：** 在 `schema.ts` 中使用 Drizzle ORM 定义 PostgreSQL 表结构。必须包含详尽的**中文注释**。
+- **迁移：** 变更后，你必须提示或自行执行 `bun --filter @repo/db db:generate`。
 
 ### Step 2: 业务层 (packages/api)
 
-* **输入校验：** 所有的 tRPC 接口 (query/mutation) 必须拥有 `.input(z.object({...}))` 强校验。
-* **业务处理：** 调用 Service 方法。在 Service 中，使用 `db.select()...` 进行数据操作。
-* **可观测性埋点：** 任何涉及外部 IO、复杂运算或核心链路的 Service 函数，必须使用 `@repo/observability` 提供的 `withSpan` 或类似高阶函数包裹，并在关键节点写入结构化日志 (`logger.info({ data }, '描述')`)。
-* **异常处理：** 业务异常必须抛出标准的 `TRPCError`（如 `throw new TRPCError({ code: 'BAD_REQUEST', message: '库存不足' })`），**严禁**返回 HTTP 500 来代替业务错误。
+- **输入校验：** 所有的 tRPC 接口 (query/mutation) 必须拥有 `.input(z.object({...}))` 强校验。
+- **业务处理：** 调用 Service 方法。在 Service 中，使用 `db.select()...` 进行数据操作。
+- **可观测性埋点：** 任何涉及外部 IO、复杂运算或核心链路的 Service 函数，必须使用 `@repo/observability` 提供的 `withSpan` 或类似高阶函数包裹，并在关键节点写入结构化日志 (`logger.info({ data }, '描述')`)。
+- **异常处理：** 业务异常必须抛出标准的 `TRPCError`（如 `throw new TRPCError({ code: 'BAD_REQUEST', message: '库存不足' })`），**严禁**返回 HTTP 500 来代替业务错误。
 
-### Step 3: 表现层 (apps/*-web)
+### Step 3: 表现层 (apps/\*-web)
 
-* **接口调用：** 必须使用 `@trpc/client` 自动推导的 hooks（如 `trpc.product.getList.useQuery()`）。
-* **类型绝对安全：** 如果 tRPC 接口发生变更，Vue 组件中立刻会出现类型报错。你必须通过 `bun typecheck` 发现这些错误并立刻修复，确保全栈类型闭环。
+- **接口调用：** 必须使用 `@trpc/client` 自动推导的 hooks（如 `trpc.product.getList.useQuery()`）。
+- **类型绝对安全：** 如果 tRPC 接口发生变更，Vue 组件中立刻会出现类型报错。你必须通过 `bun typecheck` 发现这些错误并立刻修复，确保全栈类型闭环。
 
 ---
 

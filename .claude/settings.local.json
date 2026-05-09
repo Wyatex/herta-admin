@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bun --version)",
+      "Bash(psql --version)",
+      "Bash(bun install *)",
+      "Bash(bun typecheck *)"
+    ]
+  }
+}

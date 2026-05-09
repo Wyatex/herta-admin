@@ -1,0 +1,22 @@
+{
+  "name": "api-gateway",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.0",
+    "@repo/api": "workspace:*",
+    "@repo/observability": "workspace:*",
+    "@trpc/server": "^11.0.0",
+    "hono": "^4.7.0",
+    "superjson": "^2.2.1"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "typescript": "^5.7.0"
+  }
+}

@@ -5,15 +5,18 @@
 ## 规则分层
 
 ### 1. 全局规则
+
 - `global-principles.md`
 - `repo-map.md`
 
 ### 2. 开发规则
+
 - `coding-constraints.md`
 - `observability-contract.md`
 - `documentation-contract.md`
 
 ### 3. 任务与交付规则
+
 - `task-routing.md`
 - `delivery-contract.md`
 
